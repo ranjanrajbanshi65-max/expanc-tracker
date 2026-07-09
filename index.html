@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<div class="clock">
+  <h4 id="clockTime">00:00:00</h4>
+</div>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <div>
+      <h1>Ledger</h1>
+      <div class="tagline">a running account of where it all went</div>
+    </div>
+    <div class="today" id="todayDate"></div>
+  </header>
+
+  <div class="grid">
+
+    <!-- Receipt tape -->
+    <div class="receipt-col">
+      <div class="receipt">
+        <h2>Statement</h2>
+        <div class="sub" id="entryCount">0 entries recorded</div>
+        <div class="balance-line">
+          <span>BALANCE</span>
+          <span class="amt" id="tapeBalance">$0.00</span>
+        </div>
+        <ul class="tape-list" id="tapeList"></ul>
+      </div>
+    </div>
+
+    <!-- Main column -->
+    <div class="main-col">
+
+      <div class="summary">
+        <div class="card income-card">
+          <div class="k">Income</div>
+          <div class="v" id="totalIncome">$0.00</div>
+        </div>
+        <div class="card expense-card">
+          <div class="k">Expenses</div>
+          <div class="v" id="totalExpense">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="k">Balance</div>
+          <div class="v" id="totalBalance">$0.00</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Add a transaction</h3>
+
+        <div class="type-toggle">
+          <button type="button" data-type="expense" class="active">Expense</button>
+          <button type="button" data-type="income">Income</button>
+        </div>
+
+        <form class="entry" id="entryForm">
+          <div>
+            <label for="amount">Amount</label>
+            <input type="number" id="amount"  step="0.01" min="0.01" placeholder="0.00" required>
+          </div>
+          <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div id="categoryWrap">
+            <label for="category">Category</label>
+            <select id="category">
+              <option></option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Bills</option>
+              <option>Shopping</option>
+              <option>Entertainment</option>
+              <option>Health</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="saving-wrap">
+  <label for="savingSelect">Saving</label>
+  <select id="savingSelect">
+    <option value="">Choose a goal</option>
+    <option value="house">For house</option>
+    <option value="car">Buy Car</option>
+    <option value="touring">Touring</option>
+    <option value="business">Business</option>
+  </select>
+
+  <label for="savingAmount">Amount</label>
+  <input type="number" id="savingAmount" step="0.01" min="0.01" placeholder="0.00">
+
+  <button type="button" id="addBtn">Add your saving</button>
+
+  <ul id="savingList"></ul>
+</div>
+            <label for="note">Note (optional)</label>
+            <input type="text" id="note" placeholder="example : Momo">
+          </div>
+          <div class="error-msg" id="errorMsg">Please enter a valid amount.</div>
+          <button type="submit" class="submit-btn" id="submitBtn">Add expense</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Spending by category</h3>
+        <div id="categoryBreakdown"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="note">
+    Data lives in this browser tab only and resets on refresh — download or copy your figures elsewhere to keep them.
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

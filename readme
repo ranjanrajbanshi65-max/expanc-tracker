@@ -1,0 +1,11 @@
+<div class="today" id="todayDate"></div>// this is for set date on page
+<div class="receipt-col"></div>//this is for column of the earning or budget 
+<div class="sub" id="entryCount">0 entries recorded</div>//this is for entrycount 0-100 or more then counts
+<span class="amt" id="tapeBalance">$0.00</span>//this id for balance card
+<ul class="tape-list" id="tapeList"></ul>//this is for make list like earning or country or something else
+<div class="main-col">//this is for make column card
+<div class="v" id="totalIncome">$0.00</div>//this is for incomen it was make card for income
+<div class="v" id="totalExpense">$0.00</div>//this id for expence (kharcha) of every month . it makes card like button.
+<div class="v" id="totalBalance">$0.00</div>//this card is for show balance on the card
+<button type="button" data-type="expense" class="active">Expense</button>
+<button type="button" data-type="income">Income</button>//this two button types are for expence and income button for clicking
